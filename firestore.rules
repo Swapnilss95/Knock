@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Users ──────────────────────────────────────────────────
+    match /users/{userId} {
+      allow read:   if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    // ── Service Requests ───────────────────────────────────────
+    match /requests/{requestId} {
+      allow create: if request.auth != null;
+      allow read:   if request.auth != null
+                    && resource.data.uid == request.auth.uid;
+      allow update: if request.auth != null
+                    && resource.data.uid == request.auth.uid;
+      allow delete: if false;
+    }
+
+    // ── Technicians ────────────────────────────────────────────
+    match /technicians/{techId} {
+      allow read:   if request.auth != null;
+      allow create: if request.auth != null;  // Any auth user can create (needed for demo seed)
+      allow update: if request.auth != null
+                    && request.auth.uid == techId;
+      allow delete: if false;
+    }
+
+    // ── Services (reference data — public read, seed needs unauthenticated write) ─
+    match /services/{serviceId} {
+      allow read:   if true;   // Public lookup data
+      allow create: if true;   // Seed runs before auth (see main.dart)
+      allow update: if request.auth != null;
+      allow delete: if false;
+    }
+
+    // ── Time Slots (reference data — same reasoning as services) ─────────────────
+    match /timeSlots/{slotId} {
+      allow read:   if true;
+      allow create: if true;   // Seed runs before auth
+      allow update: if request.auth != null;
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "knock-seed",
+  "version": "1.0.0",
+  "description": "Firestore seed script for Monochrome Repair app",
+  "main": "seed-firestore.js",
+  "scripts": {
+    "seed": "node seed-firestore.js",
+    "install-deps": "npm install firebase-admin"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.0.0"
+  },
+  "keywords": ["firebase", "firestore", "seed", "flutter"],
+  "license": "MIT"
+}
